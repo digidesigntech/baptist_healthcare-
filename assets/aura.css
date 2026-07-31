@@ -11,6 +11,68 @@
   --edge: clamp(20px, 5vw, 84px);
 }
 
+/* ============================================================
+   BRAND PALETTE — aligned to the Baptist Healthcare logo.
+   Navy ink (#16196C) + red accent (#D81E2C), kept feminine with
+   airy warm base + soft rose/blush secondary accents.
+   ============================================================ */
+:root {
+  /* Logo core */
+  --navy:       #16196C;
+  --navy-2:     #2A2F80;
+  --red:        #D81E2C;
+  --red-deep:   #AE1420;
+
+  /* Base — airy, faintly warm (feminine) */
+  --ivory:      #FDF9F6;
+  --cream:      #FCF2EC;
+  --cream-2:    #F7E7E0;
+
+  /* Feminine secondary — soft rose/pink */
+  --blush:      #E7A9AE;
+  --blush-soft: #F5D7D8;
+  --rose:       #CE7E88;
+  --rose-deep:  #D81E2C;   /* PRIMARY ACCENT = logo red */
+  --rose-ink:   #A6303C;
+
+  /* Retire gold → soft rose so hairlines/eyebrows read feminine, not corporate */
+  --terracotta: #D46A74;
+  --peach:      #F3CDBE;
+  --gold:       #CE7E88;
+
+  /* Ink → navy */
+  --plum:       #16196C;
+  --charcoal:   #23285C;
+  --muted:      #6C7096;
+  --muted-2:    #9599B7;
+
+  /* Lines / shadows → cool navy tint */
+  --line:       rgba(22, 25, 108, 0.12);
+  --line-2:     rgba(22, 25, 108, 0.07);
+  --shadow-sm:  0 4px 14px rgba(22, 25, 108, 0.08);
+  --shadow-md:  0 14px 40px rgba(22, 25, 108, 0.12);
+  --shadow-lg:  0 30px 70px rgba(22, 25, 108, 0.16);
+
+  /* aura tokens */
+  --gold-line:  rgba(206, 126, 136, 0.5);
+  --ink-90:     rgba(22, 25, 108, 0.92);
+}
+
+/* Primary CTA → logo red, deepening to navy on hover (both brand colours) */
+.aura-btn { --bg: var(--red); --fg: #fff; }
+.aura-btn::before { background: linear-gradient(120deg, var(--navy), var(--navy-2)); }
+.aura-btn--ghost { --fg: var(--navy); border-color: rgba(22, 25, 108, .28); }
+.aura-btn--light { --bg: #fff; --fg: var(--red); }
+
+/* Larger logo */
+.brand-logo { height: 104px; }
+.site-header.scrolled .brand-logo { height: 74px; }
+.footer-brand .brand-chip .brand-logo { height: 80px; }
+@media (max-width: 980px) {
+  .brand-logo { height: 62px; }
+  .site-header.scrolled .brand-logo { height: 54px; }
+}
+
 /* Kill horizontal drag on mobile — off-canvas drawer / marquees spilling past body.
    clip (not hidden) so it doesn't create a scroll container or break sticky/pins. */
 html { overflow-x: clip; }
@@ -116,7 +178,7 @@ html.js [data-stagger] > * { visibility: hidden; }
 }
 .aura-hero__cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; align-items: center; }
 .aura-btn {
-  --bg: var(--plum); --fg: #fff;
+  --bg: var(--red); --fg: #fff;
   display: inline-flex; align-items: center; gap: 12px;
   padding: 17px 32px; border-radius: 999px;
   font-family: var(--font-body); font-weight: 700; font-size: 14.5px; letter-spacing: .01em;
@@ -128,7 +190,7 @@ html.js [data-stagger] > * { visibility: hidden; }
 .aura-btn span { position: relative; z-index: 1; }
 .aura-btn::before {
   content: ""; position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(120deg, var(--rose-deep), var(--terracotta));
+  background: linear-gradient(120deg, var(--navy), var(--navy-2));
   transform: translateY(101%); transition: transform .5s var(--ease-lux);
 }
 .aura-btn:hover::before { transform: translateY(0); }

@@ -62,6 +62,25 @@
     var toggle = document.querySelector(".nav-toggle");
     var overlay = document.querySelector(".nav-overlay");
     var navLinks = document.querySelector(".nav-links");
+
+    // The header has backdrop-filter, which makes it the containing block for the
+    // fixed mobile drawer — offsetting the drawer by the topbar height and clipping
+    // its bottom. Reparent the drawer to <body> on mobile (viewport-relative), and
+    // move it back into the header nav on desktop (inline menu).
+    var navEl = document.querySelector(".nav");
+    var navCta = document.querySelector(".nav-cta");
+    var navMq = window.matchMedia("(max-width: 980px)");
+    function placeNav() {
+      if (!navLinks || !navEl) return;
+      if (navMq.matches) {
+        if (navLinks.parentElement !== document.body) document.body.appendChild(navLinks);
+      } else if (navLinks.parentElement !== navEl) {
+        navEl.insertBefore(navLinks, navCta);
+      }
+    }
+    placeNav();
+    if (navMq.addEventListener) navMq.addEventListener("change", placeNav);
+
     function closeNav() { document.body.classList.remove("nav-open"); }
     if (toggle) toggle.addEventListener("click", function () { document.body.classList.toggle("nav-open"); });
     if (overlay) overlay.addEventListener("click", closeNav);
