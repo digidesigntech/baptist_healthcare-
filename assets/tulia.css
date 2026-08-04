@@ -50,7 +50,9 @@
 
 /* ---------- Reset-ish ---------- */
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* scroll-behavior stays auto: Lenis (assets/aura-motion.js) drives smooth scrolling.
+   CSS smooth-scroll here fights Lenis for the scroll position and causes juddering. */
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -129,7 +131,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .topbar .marq { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap;
   -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.topbar .marq-track { display: flex; gap: 34px; width: max-content; white-space: nowrap; animation: scrollx 34s linear infinite; }
+.topbar .marq-track { display: flex; gap: 34px; width: max-content; white-space: nowrap; animation: scrollx 20s linear infinite; }
 .topbar .marq-track span { display: inline-flex; align-items: center; gap: 7px; opacity: .95; }
 .topbar .tb-right { display: flex; gap: 18px; white-space: nowrap; flex: none; }
 .topbar a:hover { text-decoration: underline; }
@@ -288,7 +290,7 @@ body.nav-open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
 
 /* ---------- Marquee benefits ---------- */
 .marquee { background: var(--plum); color: #fff; overflow: hidden; padding-block: 16px; }
-.marquee-track { display: flex; gap: 48px; width: max-content; animation: scrollx 26s linear infinite; }
+.marquee-track { display: flex; gap: 48px; width: max-content; animation: scrollx 15s linear infinite; }
 .marquee-track span { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--blush-soft); white-space: nowrap; }
 .marquee-track span::before { content: "✦"; color: var(--gold); font-style: normal; font-size: 14px; }
 @keyframes scrollx { to { transform: translateX(-50%); } }

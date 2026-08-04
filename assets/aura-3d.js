@@ -156,8 +156,33 @@ function boot() {
     renderer.render(scene, camera);
   }
 
-  if (reduce) renderer.render(scene, camera);
-  else renderer.setAnimationLoop(frame);
+  if (reduce) {
+    renderer.render(scene, camera);
+  } else {
+    renderer.setAnimationLoop(frame);
+
+    // Only render while the hero is actually on screen and the tab is visible.
+    // A full-screen shader that keeps drawing after you scroll past the hero
+    // steals GPU frames and makes the rest of the page scroll janky.
+    var running = true;
+    function setRunning(on) {
+      if (on === running) return;
+      running = on;
+      renderer.setAnimationLoop(on ? frame : null);
+    }
+    var onScreen = true, tabVisible = !document.hidden;
+    function sync() { setRunning(onScreen && tabVisible); }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        sync();
+      }, { rootMargin: "120px 0px" }).observe(hero);
+    }
+    document.addEventListener("visibilitychange", function () {
+      tabVisible = !document.hidden;
+      sync();
+    });
+  }
 
   window.__auraHero = { renderer, uniforms };
 }
